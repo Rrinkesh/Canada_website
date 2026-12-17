@@ -1,0 +1,82 @@
+/* Why Choose Us Section Styles */
+
+/* Layout */
+.why-choose-section {
+  @apply relative overflow-hidden py-16 md:py-24 bg-custom-dark;
+}
+
+.why-choose-background {
+  @apply absolute top-0 right-0 w-1/2 h-full bg-custom-light/5 rounded-l-[100px] -z-10;
+}
+
+/* Typography */
+.why-choose-heading {
+  @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold leading-tight text-white mb-6;
+}
+
+.why-choose-description {
+  @apply text-lg text-white/80 leading-relaxed max-w-2xl font-sans;
+}
+
+.why-choose-list-item {
+  @apply text-white/80 text-lg;
+}
+
+/* Cards */
+.reason-card {
+  @apply bg-custom-light border border-custom-primary/10 rounded-xl p-8 shadow-lg 
+         hover:shadow-xl transition-all duration-300 hover:border-custom-primary/30 
+         hover:-translate-y-1 opacity-0 animate-fade-in;
+}
+
+.reason-card-icon-container {
+  @apply w-14 h-14 rounded-xl flex items-center justify-center mb-6;
+}
+
+.reason-card-icon {
+  @apply w-6 h-6 text-custom-primary;
+}
+
+.reason-card-title {
+  @apply text-2xl font-display font-bold mb-3 text-white;
+}
+
+.reason-card-description {
+  @apply text-white/70 text-lg leading-relaxed;
+}
+
+/* List Items */
+.benefit-list {
+  @apply space-y-5;
+}
+
+/* Using direct class instead of @apply with group */
+.benefit-list-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.benefit-list-icon {
+  @apply w-6 h-6 text-custom-primary mr-3 mt-0.5 flex-shrink-0;
+}
+
+/* Add transition for icon separately */
+.benefit-list-item:hover .benefit-list-icon {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Button */
+.strategy-call-button {
+  @apply bg-custom-primary hover:bg-custom-primary/90 text-custom-dark font-medium 
+         text-lg px-8 py-6 rounded-lg transition-all duration-300 transform hover:scale-105;
+}
+
+/* Grid Layouts */
+.content-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-16 items-start;
+}
+
+.reasons-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-6;
+} 

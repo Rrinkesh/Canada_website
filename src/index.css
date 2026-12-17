@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 45 76% 53%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 45 76% 53%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 45 76% 53%;
+
+    --primary: 45 76% 53%;
+    --primary-foreground: 0 0% 7%;
+
+    --secondary: 45 100% 50%;
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 45 90% 66%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 45 76% 53%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-custom-dark text-white font-sans;
+  }
+  /* Custom white calendar icon for date input */
+.custom-date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1); /* turns black icon to white */
+}
+
+/* For Firefox */
+.custom-date-input::-moz-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white;
+  }
+
+  p {
+    @apply text-white/90;
+  }
+
+  .section-padding {
+    @apply py-20 px-4 md:px-8 lg:px-12;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-custom-primary hover:bg-custom-secondary text-custom-dark font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border-2 border-custom-primary text-custom-primary hover:bg-custom-primary hover:text-custom-dark font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-custom-primary to-custom-secondary bg-clip-text text-transparent;
+  }
+  
+  .epic-hover {
+    @apply relative overflow-hidden transition-all duration-300 after:absolute after:inset-0 after:z-10 after:bg-gradient-to-r after:from-custom-primary/0 after:to-custom-primary/0 after:transition-colors after:duration-300 hover:after:from-custom-primary/10 hover:after:to-custom-primary/5;
+  }
+  
+  .bento-card {
+    @apply bg-gradient-to-br from-custom-light to-custom-dark border border-custom-primary/10 rounded-2xl p-6 epic-hover transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .client-logos-container {
+    @apply flex overflow-hidden;
+  }
+  
+  .client-logos-slide {
+    @apply flex items-center space-x-8 animate-scroll;
+  }
+  
+  .section-fade-in {
+    @apply opacity-0 translate-y-10 transition-all duration-1000;
+  }
+  
+  .section-visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+  animation-play-state: paused;
+}
+
+.animate-scroll {
+  animation: scroll 60s linear infinite; /* Slowed down from 40s to 60s */
+}
